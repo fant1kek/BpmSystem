@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # 1. База данных PostgreSQL
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: bpm_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: bpm_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # 2. Бэкенд на C# .NET 8
+  backend_api:
+    build:
+      context: ./BpmSystem.Api
+      dockerfile: Dockerfile
+    container_name: bpm_backend
+    ports:
+      - "7147:8080" # Пробрасываем порт 7147 наружу (тот, что мы указали в Angular)
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres_db;Port=5432;Database=bpm_db;Username=postgres;Password=supersecretpassword
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - postgres_db
+
+  # 3. Фронтенд на Angular
+  frontend_client:
+    build:
+      context: ./BpmSystem.Client
+      dockerfile: Dockerfile
+    container_name: bpm_frontend
+    ports:
+      - "4200:80" # Открываем Angular на привычном порту 4200
+    depends_on:
+      - backend_api
+
+volumes:
+  pgdata:

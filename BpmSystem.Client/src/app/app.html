@@ -1,0 +1,30 @@
+<div style="padding: 20px; font-family: sans-serif;">
+  <h1>Система управления заявками (BPM)</h1>
+
+  <h2>Список активных рекламаций</h2>
+  <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>ID</th>
+        <th>Тема</th>
+        <th>Описание</th>
+        <th>Статус</th>
+        <th>Исполнитель</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Цикл Angular по массиву заявок -->
+      <tr *ngFor="let ticket of tickets">
+        <td>{{ ticket.Id }}</td>
+        <td><strong>{{ ticket.Title }}</strong></td>
+        <td>{{ ticket.Description }}</td>
+        <td>{{ ticket.Status }}</td>
+        <td>{{ ticket.Engineer?.FullName || 'Не назначен' }}</td>
+      </tr>
+      <!-- Если массив пустой, покажем заглушку -->
+      <tr *ngIf="tickets.length === 0">
+        <td colspan="5" style="text-align: center;">Заявок пока нет или бэкенд не запущен</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

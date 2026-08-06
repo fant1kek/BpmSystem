@@ -1,0 +1,1 @@
+D:\consoleapp1\BpmSystem\BpmSystem.Client\obj\Debug\BpmSystem.Client.esproj.CoreCompileInputs.cache

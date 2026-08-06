@@ -1,0 +1,6 @@
+@BpmSystem.Api_HostAddress = http://localhost:5118
+
+GET {{BpmSystem.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
